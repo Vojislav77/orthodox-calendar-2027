@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Православни црквени календар 2027</title>
+    <meta name="description" content="Српски православни црквени календар за 2027. годину са грегоријанским и јулијанским датумима, правилима поста, крсним славама и српским фрескама.">
+    <meta name="theme-color" content="#FAF7F2">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent" id="skipLink">Прескочи на календар</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#top" class="brand" aria-label="Православни црквени календар 2027">
+                <span class="brand-rosette" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="32" height="32">
+                        <g transform="translate(24 24)" fill="none" stroke="currentColor" stroke-width="1.35">
+                            <circle r="21"/>
+                            <circle r="4.5"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(45)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(90)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(135)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(180)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(225)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(270)"/>
+                            <path d="M0,0 C11,-7 18.5,-4 17,0 C18.5,4 11,7 0,0 Z" transform="rotate(315)"/>
+                        </g>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <h1 class="brand-title" id="brandTitle">Православни црквени календар 2027</h1>
+                </span>
+            </a>
+
+            <div class="header-controls">
+                <div class="segmented-control" role="group" aria-label="Приказ календара">
+                    <button type="button" class="seg-btn active" id="viewMonthlyBtn" aria-pressed="true" onclick="setView('monthly')">Месеци</button>
+                    <button type="button" class="seg-btn" id="viewYearBtn" aria-pressed="false" onclick="setView('year')">Година</button>
+                </div>
+
+                <div class="segmented-control" role="group" aria-label="Избор писма">
+                    <button type="button" class="seg-btn active" id="btnCyr" aria-pressed="true" onclick="setScript('cyr')">Ћир</button>
+                    <button type="button" class="seg-btn" id="btnLat" aria-pressed="false" onclick="setScript('lat')">Lat</button>
+                </div>
+
+                <button type="button" class="toggle-chip" id="btnEn" aria-pressed="true" onclick="toggleEnglish()" title="Прикажи или сакриј енглеске називе">EN</button>
+                <button type="button" class="toggle-chip" id="btnFresco" aria-pressed="true" onclick="toggleFrescoes()" title="Прикажи или сакриј фреске">Фреске</button>
+
+                <div class="action-group">
+                    <button type="button" class="icon-btn" id="btnToday" onclick="goToToday()" title="Иди на данашњи дан (D)">
+                        <span id="btnTodayLabel">Данас</span>
+                    </button>
+                    <button type="button" class="icon-btn" id="btnIcs" onclick="exportICS()" title="Извези календар као .ics датотеку (E)">
+                        <span id="btnIcsLabel">.ics</span>
+                    </button>
+                    <button type="button" class="icon-btn" id="btnPrint" onclick="printCalendar()" title="Штампај календар (P)" aria-label="Штампај">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M6 9V2h12v7"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="Промени тему (T)" aria-label="Промени тему">
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="mainContent">
+        <div id="top"></div>
+
+        <!-- Liturgical Day Strip -->
+        <section class="day-strip" id="saintOfDay" aria-label="Светитељ дана"></section>
+
+        <!-- Sticky Month Navigation -->
+        <nav class="month-nav" id="monthNav" aria-label="Навигација по месецима">
+            <button type="button" class="month-arrow" id="prevMonthBtn" onclick="navigateMonth(-1)" aria-label="Претходни месец">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="month-nav-list" id="monthNames"></div>
+            <button type="button" class="month-arrow" id="nextMonthBtn" onclick="navigateMonth(1)" aria-label="Следећи месец">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </nav>
+
+        <!-- Search & Quick Tools -->
+        <section class="tools-bar" aria-label="Претрага и филтери">
+            <div class="search-box" id="searchBox">
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Претражи светитеља или празник..." aria-label="Претрага светитеља или празника" autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearch()" aria-label="Очисти претрагу" hidden>×</button>
+                </div>
+                <div class="search-results" id="searchResults" role="listbox" aria-live="polite"></div>
+            </div>
+
+            <div class="slava-select-wrap">
+                <label for="slavaSelect" class="sr-only" id="slavaSelectLabel">Избор крсне славе</label>
+                <select id="slavaSelect" class="liturgical-select" onchange="handleSlavaSelect(this.value)"></select>
+            </div>
+
+            <div class="drawer-toggles">
+                <button type="button" class="drawer-btn" id="toggleFastTrackerBtn" aria-expanded="false" onclick="togglePanel('fastTrackerPanel', this)">
+                    <span id="fastTrackerBtnLabel">Постови 2027</span>
+                </button>
+                <button type="button" class="drawer-btn" id="toggleLegendBtn" aria-expanded="false" onclick="togglePanel('legendPanel', this)">
+                    <span id="legendBtnLabel">Ознаке поста</span>
+                </button>
+                <button type="button" class="drawer-btn" id="toggleMySlavaBtn" aria-expanded="false" onclick="togglePanel('mySlavaPanel', this)">
+                    <span id="mySlavaBtnLabel">Моје славе</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Collapsible: Major Fasts Tracker -->
+        <section class="collapsible-panel" id="fastTrackerPanel" hidden aria-labelledby="fastTrackerTitle">
+            <div class="panel-head">
+                <div>
+                    <h2 id="fastTrackerTitle">Велики постови 2027.</h2>
+                    <p class="panel-sub" id="fastTrackerSub">179 посних дана · 83 на води · 60 на уљу · 30 са рибом · 3 на вину · 3 уздржања</p>
+                </div>
+            </div>
+            <div class="fast-tracker-grid" id="fastTrackerGrid"></div>
+            <div class="trapave-row" id="trapaveRow"></div>
+        </section>
+
+        <!-- Collapsible: Fasting & Calendar Legend -->
+        <section class="collapsible-panel" id="legendPanel" hidden aria-labelledby="legendTitle">
+            <div class="panel-head">
+                <h2 id="legendTitle">Како се чита календар и ознаке поста</h2>
+            </div>
+            <div class="legend-grid" id="legendGrid"></div>
+            <div class="legend-marks" id="legendMarks"></div>
+        </section>
+
+        <!-- Collapsible: My Krsna Slava Personal Tracker -->
+        <section class="collapsible-panel" id="mySlavaPanel" hidden aria-labelledby="mySlavaTitle">
+            <div class="panel-head">
+                <div>
+                    <h2 id="mySlavaTitle">Моје крсне славе</h2>
+                    <p class="panel-sub" id="mySlavaSub">Лични подсетник слава породице и пријатеља (чува се локално у прегледачу).</p>
+                </div>
+            </div>
+            <form class="slava-form" id="slavaForm" onsubmit="addPersonalSlava(event)">
+                <input type="text" id="slavaDateInput" placeholder="Датум (нпр. 19. дец)" required>
+                <input type="text" id="slavaHostInput" placeholder="Домаћин / породица" required>
+                <input type="text" id="slavaFeastInput" placeholder="Слава (нпр. Никољдан)" required>
+                <input type="text" id="slavaNoteInput" placeholder="Белешке">
+                <button type="submit" class="primary-btn" id="slavaAddBtn">Додај</button>
+            </form>
+            <div class="slava-table-wrap" id="personalSlavaList"></div>
+        </section>
+
+        <!-- Monthly Calendar Container -->
+        <section class="calendar-months" id="calendar" aria-label="Месечни календар 2027"></section>
+
+        <!-- Year-at-a-Glance Poster Container -->
+        <section class="year-poster" id="yearPoster" hidden aria-label="Годишњи преглед 2027"></section>
+    </main>
+
+    <!-- Day Detail Modal -->
+    <div class="modal-overlay" id="dayModal" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalSaintHeading">
+        <div class="modal-sheet" role="document">
+            <div class="modal-inner-frame">
+                <div class="modal-header">
+                    <div class="modal-date-block">
+                        <span class="modal-day-num" id="modalNS"></span>
+                        <div class="modal-date-meta">
+                            <div class="modal-month-year" id="modalMonth"></div>
+                            <div class="modal-old-style" id="modalOS"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-close" id="modalClose" onclick="closeModal()" aria-label="Затвори">×</button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Повратак на врх" title="Повратак на врх">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <p class="footer-title" id="footerTitle">Православни црквени календар 2027</p>
+                <p class="footer-sub" id="footerSub">Према календару Српске православне цркве · Грегоријански и јулијански датуми</p>
+            </div>
+            <div class="footer-right">
+                <p class="footer-shortcuts" id="keyboardHint"><kbd>T</kbd> тема · <kbd>P</kbd> штампа · <kbd>D</kbd> данас · <kbd>E</kbd> .ics · <kbd>Esc</kbd> затвори</p>
+                <p class="footer-credits" id="footerCredits">Извор: Svetosavlje.org · Фреске: BLAGO Fund (CC BY 4.0) и Wikimedia Commons</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/calendar-2027.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

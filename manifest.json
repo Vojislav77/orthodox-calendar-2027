@@ -1,0 +1,16 @@
+{
+    "name": "Православни црквени календар 2027",
+    "short_name": "Календар 2027",
+    "description": "Српски православни црквени календар за 2027. годину са грегоријанским и јулијанским датумима, правилима поста и фрескама.",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#FAF7F2",
+    "theme_color": "#9E1B1B",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
