@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orthodox-calendar-2027-v4';
+const CACHE_NAME = 'orthodox-calendar-2027-v5';
 const PRECACHE_URLS = [
     './',
     './index.html',
@@ -7,6 +7,8 @@ const PRECACHE_URLS = [
     './data/calendar-2027.js',
     './manifest.json',
     './favicon.svg',
+    './assets/icon-192.png',
+    './assets/icon-512.png',
     './assets/fonts/PlayfairDisplay.ttf',
     './assets/fonts/NotoSerif.ttf'
 ];
