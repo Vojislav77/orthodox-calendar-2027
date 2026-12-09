@@ -2,6 +2,8 @@
 
 A complete, dependency-free, PWA-ready web application for the **2027 Serbian Orthodox Church (Српска православна црква)** liturgical calendar. Built with the archival parchment, rubric crimson, Byzantine gold, and slate blue aesthetic of the 2027 print wall calendar, it displays every day of the year with New Style (Gregorian) and Old Style (Julian) dates, saints and feasts, fasting rules, patron-saint days (крсне славе), Scripture readings, folk customs, and curated Serbian monastery frescoes.
 
+[Православни календар 2027 — Фреске (PDF за штампу, €7,90)](https://gum.co/u/m8vd81yn)
+
 ![License](https://img.shields.io/badge/license-MIT-9E1B1B)
 ![PWA](https://img.shields.io/badge/PWA-enabled-3B5978)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-B59449)
